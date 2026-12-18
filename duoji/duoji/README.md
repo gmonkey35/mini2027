@@ -73,7 +73,11 @@ Type 'help' for commands.
 - `MDK-ARM/.eide/eide.yml`：工具链改为 GCC、加入新源文件与 HAL UART、补存储区、ASCII 链接脚本。
 - `Makefile`、`STM32F103C8.ld`：命令行构建支持。
 
-## 验证记录
+## 验证记录（2026-12-18）
 
 - 构建：`FLASH 17476 B / 64 KB (26.67%)`，`RAM 2636 B / 20 KB (12.87%)`，`text 17352 data 124 bss 2516`，0 error（仅 newlib `_close/_lseek/_read/_write` 未实现与 RWX 段的正常警告）。
-- 串口与舵机为**静态检查 + 编译通过**，尚未实机烧录验证。
+- 烧录：OpenOCD `wrote 17476 bytes`、`verified 17476 bytes`，`reset run` 成功。
+- 串口：115200 8N1 下 `help` 返回命令列表，`[DBG]` 每秒输出；`angle 100` 后显示 `ang=100.0 deg pulse=1611 us ccr=1611 freq=50.00 Hz`。
+- PWM 寄存器：ST-Link 读回 `TIM4->CR1=1`、`PSC=71`、`ARR=19999`、`CCR3=1611`、`CCMR2=0x68`（PWM1）、`CCER=0x100`（CC3E），PB8 复用正常。
+- 舵机物理旋转：**待硬件确认**（用户反馈 SG90 有嗡嗡声但不转；串口/软件/PWM 已排除，需检查 5V 供电电流、180°/360° 版本、机械限位）。
+- 详细说明见同目录 `技术文档.md` / `技术文档.docx`。
