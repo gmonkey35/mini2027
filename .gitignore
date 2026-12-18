@@ -1,0 +1,66 @@
+﻿# 构建产物
+build/
+**/build/
+**/MDK-ARM/MAIJIA_F407/
+**/MDK-ARM/MAIJIA_REMOTE/
+**/MDK-ARM/duoji/
+**/MDK-ARM/.cmsis/
+**/MDK-ARM/.codeartsdoer/
+**/MDK-ARM/Listings/
+**/MDK-ARM/Objects/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.axf
+*.crf
+*.dep
+*.lst
+*.lnp
+*.htm
+*.iex
+*.sct
+*.lock
+*.log
+__pycache__/
+*.pyc
+
+# 备份与临时文件
+*.bak
+*.bak_*
+*.bak-*
+*.before-*
+*.uvguix.*
+*.uvoptx
+*~
+_state.png
+
+# 第三方 HAL/CMSIS 库（由 CubeMX 按 .ioc 重新生成）
+driver/Drivers/
+remote/Drivers/
+duoji/duoji/Drivers/
+
+# 非本次固件工程的其他内容（保留在本机，不入库）
+能量机关/
+灯控固件/
+操控模拟/
+流程图/
+工具/
+_tools/
+_fix/
+_probe/
+_cad_probe/
+_fallback_spl_skeleton/
+硬件副本/
+*.epro
+*.png
+*.zip
+
+# 根目录文档：只保留精简技术文档和版本说明
+/*.md
+!/技术文档.md
+!/版本管理说明.md
+/*.docx
+!/技术文档.docx

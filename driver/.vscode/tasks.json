@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "构建 build",
+            "type": "shell",
+            "command": "C:/Users/LeMalin/.eide/bin/builder/msys/bin/make.exe",
+            "args": ["-j4"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^(.*?):(\\d+):(\\d+):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            },
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+        },
+        {
+            "label": "只重新编译改动的文件",
+            "type": "shell",
+            "command": "C:/Users/LeMalin/.eide/bin/builder/msys/bin/make.exe",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "清理 clean",
+            "type": "shell",
+            "command": "C:/Users/LeMalin/.eide/bin/builder/msys/bin/make.exe",
+            "args": ["clean"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "烧录 flash (ST-Link)",
+            "type": "shell",
+            "command": "C:/Users/LeMalin/.eide/bin/builder/msys/bin/make.exe",
+            "args": ["flash"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": ["构建 build"],
+            "problemMatcher": []
+        },
+        {
+            "label": "全量重建 rebuild",
+            "type": "shell",
+            "command": "C:/Users/LeMalin/.eide/bin/builder/msys/bin/make.exe",
+            "args": ["clean"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": ["清理 clean"],
+            "problemMatcher": [],
+            "dependsOrder": "sequence"
+        }
+    ]
+}
