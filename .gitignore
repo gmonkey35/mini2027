@@ -1,4 +1,4 @@
-﻿# 构建产物
+# 构建产物
 build/
 **/build/
 **/MDK-ARM/MAIJIA_F407/
@@ -61,6 +61,5 @@ _fallback_spl_skeleton/
 # 根目录文档：只保留精简技术文档和版本说明
 /*.md
 !/技术文档.md
-!/版本管理说明.md
 /*.docx
 !/技术文档.docx
